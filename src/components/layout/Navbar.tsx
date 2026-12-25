@@ -1,17 +1,110 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ShoppingBag, Menu, X, Leaf } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  ShoppingBag,
+  Menu,
+  X,
+  Leaf,
+  LogOut,
+  LayoutDashboard,
+  Shield,
+} from "lucide-react";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useCartStore } from "@/store/cart";
+import { createClient } from "@/lib/supabase/client";
+
+interface AuthUserSummary {
+  email: string;
+  fullName: string;
+  role: string;
+}
 
 export function Navbar() {
-  const { t } = useLanguage();
+  const router = useRouter();
+  const { t, locale } = useLanguage();
   const { items, openCart } = useCartStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<AuthUserSummary | null>(null);
+  const [authLoaded, setAuthLoaded] = useState(false);
+
+  useEffect(() => {
+    if (
+      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ) {
+      setAuthLoaded(true);
+      return;
+    }
+
+    const supabase = createClient();
+
+    const loadUser = async () => {
+      try {
+        const {
+          data: { user: authUser },
+        } = await supabase.auth.getUser();
+
+        if (!authUser) {
+          setUser(null);
+          return;
+        }
+
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("full_name, role")
+          .eq("id", authUser.id)
+          .maybeSingle();
+
+        setUser({
+          email: authUser.email ?? "",
+          fullName:
+            (profile?.full_name as string | null) ||
+            (authUser.user_metadata?.full_name as string | undefined) ||
+            (authUser.email?.split("@")[0] ?? "User"),
+          role: (profile?.role as string | null) ?? "student",
+        });
+      } catch {
+        setUser(null);
+      } finally {
+        setAuthLoaded(true);
+      }
+    };
+
+    void loadUser();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        setUser(null);
+        setAuthLoaded(true);
+      } else {
+        void loadUser();
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleSignOut = async () => {
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      setUser(null);
+      setMobileOpen(false);
+      router.push("/");
+      router.refresh();
+    } catch {
+      // Ignore
+    }
+  };
 
   const navLinks = [
     { href: "/exams", label: t.nav.exams },
@@ -19,6 +112,13 @@ export function Navbar() {
     { href: "/#pricing", label: t.nav.pricing },
     { href: "/classroom", label: t.nav.classroom },
   ];
+
+  const initials = (user?.fullName ?? "U")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((s) => s[0]?.toUpperCase())
+    .join("");
 
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle glass-header">
@@ -72,18 +172,53 @@ export function Navbar() {
 
           <div className="h-5 w-px bg-border-subtle mx-1" />
 
-          <Link
-            href="/login"
-            className="text-sm font-medium text-ink-muted hover:text-ink transition-colors px-2 py-1.5"
-          >
-            {t.nav.login}
-          </Link>
-          <Link
-            href="/signup"
-            className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand-hover transition-colors"
-          >
-            {t.nav.signup}
-          </Link>
+          {authLoaded && user ? (
+            <div className="flex items-center gap-2">
+              {user.role === "super_admin" && (
+                <Link
+                  href="/admin"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-brand/40 bg-brand-soft px-3 text-xs font-semibold text-brand hover:bg-brand hover:text-on-brand transition-colors"
+                >
+                  <Shield className="h-3.5 w-3.5" />
+                  Admin
+                </Link>
+              )}
+
+              <Link
+                href="/dashboard"
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-border-subtle bg-surface pl-1.5 pr-3.5 text-xs font-semibold text-ink hover:border-brand transition-colors"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand font-mono text-[10px] font-bold text-on-brand">
+                  {initials}
+                </span>
+                <span className="max-w-[120px] truncate">{user.fullName}</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => void handleSignOut()}
+                title={locale === "vi" ? "Đăng xuất" : "Sign out"}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-surface text-ink-muted hover:border-danger/40 hover:text-danger transition-colors cursor-pointer"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="text-sm font-medium text-ink-muted hover:text-ink transition-colors px-2 py-1.5"
+              >
+                {t.nav.login}
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-on-brand hover:bg-brand-hover transition-colors"
+              >
+                {t.nav.signup}
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Controls */}
@@ -130,22 +265,54 @@ export function Navbar() {
             <div className="py-2">
               <ThemeSwitcher />
             </div>
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-border-subtle text-sm font-medium text-ink"
-              >
-                {t.nav.login}
-              </Link>
-              <Link
-                href="/signup"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-brand text-sm font-medium text-on-brand"
-              >
-                {t.nav.signup}
-              </Link>
-            </div>
+
+            {authLoaded && user ? (
+              <div className="space-y-2 border-t border-border-subtle pt-3">
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-10 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-on-brand"
+                >
+                  <LayoutDashboard className="h-4 w-4" />
+                  {user.fullName}
+                </Link>
+                {user.role === "super_admin" && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex h-10 items-center justify-center gap-2 rounded-lg border border-brand bg-brand-soft text-sm font-semibold text-brand"
+                  >
+                    <Shield className="h-4 w-4" />
+                    Super-Admin
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-border-subtle text-sm font-medium text-danger"
+                >
+                  <LogOut className="h-4 w-4" />
+                  {locale === "vi" ? "Đăng xuất" : "Sign out"}
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex h-10 items-center justify-center rounded-lg border border-border-subtle text-sm font-medium text-ink"
+                >
+                  {t.nav.login}
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex h-10 items-center justify-center rounded-lg bg-brand text-sm font-medium text-on-brand"
+                >
+                  {t.nav.signup}
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -23,15 +23,20 @@ import {
 import { formatVND } from "@/lib/utils";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
-const BAND_PROGRESS = [
-  { test: "Mock 01", band: 6.0 },
-  { test: "Mock 02", band: 6.5 },
-  { test: "Mock 03", band: 6.5 },
-  { test: "Mock 04", band: 7.0 },
-  { test: "Mock 05", band: 7.5 },
-];
+export interface DashboardData {
+  fullName: string;
+  email: string;
+  planName: string;
+  daysLeft: number;
+  writingRemaining: number;
+  writingTotal: number;
+  speakingRemaining: number;
+  speakingTotal: number;
+  walletBalanceVnd: number;
+  bandHistory: { test: string; band: number }[];
+}
 
-export function DashboardClient() {
+export function DashboardClient({ data }: { data: DashboardData }) {
   const { locale } = useLanguage();
 
   return (
@@ -39,10 +44,12 @@ export function DashboardClient() {
       <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-brand">
-            STUDENT WORKSPACE
+            STUDENT WORKSPACE · {data.email}
           </p>
           <h1 className="mt-1 font-display text-3xl font-bold text-ink">
-            {locale === "vi" ? "Tổng quan Học tập & Hạn mức AI" : "Learning Dashboard & AI Quotas"}
+            {locale === "vi"
+              ? `Xin chào, ${data.fullName}`
+              : `Welcome back, ${data.fullName}`}
           </h1>
         </div>
         <div className="flex gap-2.5">
@@ -63,15 +70,25 @@ export function DashboardClient() {
         </div>
       </div>
 
-      {/* KPI Row */}
+      {/* KPI Row (Real Supabase Data) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-border-subtle bg-surface p-5">
           <div className="flex items-center justify-between text-xs text-ink-muted">
-            <span>Gói hiện tại</span>
+            <span>{locale === "vi" ? "Gói hiện tại" : "Active Plan"}</span>
             <Sparkles className="h-4 w-4 text-brand" />
           </div>
-          <p className="mt-2 font-display text-xl font-bold text-ink">Individual</p>
-          <p className="mt-1 text-[11px] text-brand">Đủ 4 kỹ năng · Còn 24 ngày</p>
+          <p className="mt-2 font-display text-xl font-bold text-ink">
+            {data.planName}
+          </p>
+          <p className="mt-1 text-[11px] text-brand">
+            {data.daysLeft > 0
+              ? locale === "vi"
+                ? `Còn ${data.daysLeft} ngày sử dụng`
+                : `${data.daysLeft} days remaining`
+              : locale === "vi"
+              ? "Nâng cấp để mở khóa AI Grading"
+              : "Upgrade to unlock AI Grading"}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-border-subtle bg-surface p-5">
@@ -79,8 +96,12 @@ export function DashboardClient() {
             <span>Full Writing AI</span>
             <PenTool className="h-4 w-4 text-brand" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-ink">12 / 16</p>
-          <p className="mt-1 text-[11px] text-ink-subtle">lượt chấm còn lại</p>
+          <p className="mt-2 font-mono text-2xl font-bold text-ink">
+            {data.writingRemaining} / {data.writingTotal}
+          </p>
+          <p className="mt-1 text-[11px] text-ink-subtle">
+            {locale === "vi" ? "lượt chấm còn lại" : "gradings remaining"}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-border-subtle bg-surface p-5">
@@ -88,8 +109,12 @@ export function DashboardClient() {
             <span>Full Speaking AI</span>
             <Mic className="h-4 w-4 text-brand" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-bold text-ink">9 / 12</p>
-          <p className="mt-1 text-[11px] text-ink-subtle">lượt thi còn lại</p>
+          <p className="mt-2 font-mono text-2xl font-bold text-ink">
+            {data.speakingRemaining} / {data.speakingTotal}
+          </p>
+          <p className="mt-1 text-[11px] text-ink-subtle">
+            {locale === "vi" ? "lượt thi còn lại" : "exams remaining"}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-border-subtle bg-surface p-5">
@@ -98,9 +123,13 @@ export function DashboardClient() {
             <Wallet className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold text-brand">
-            {formatVND(350_000)}
+            {formatVND(data.walletBalanceVnd)}
           </p>
-          <p className="mt-1 text-[11px] text-ink-subtle">Sẵn sàng thanh toán 1 chạm</p>
+          <p className="mt-1 text-[11px] text-ink-subtle">
+            {locale === "vi"
+              ? "Thanh toán 1 chạm hoặc nạp VietQR"
+              : "Instant 1-click checkout"}
+          </p>
         </div>
       </div>
 
@@ -110,32 +139,61 @@ export function DashboardClient() {
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-brand" />
             <h2 className="font-display text-base font-bold text-ink">
-              {locale === "vi" ? "Biểu đồ Tiến bộ Band điểm" : "Band Score Progression"}
+              {locale === "vi"
+                ? "Biểu đồ Tiến bộ Band điểm"
+                : "Band Score Progression"}
             </h2>
           </div>
-          <div className="mt-6 h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={BAND_PROGRESS}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
-                <XAxis dataKey="test" stroke="var(--text-subtle)" fontSize={12} />
-                <YAxis domain={[4, 9]} stroke="var(--text-subtle)" fontSize={12} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "var(--bg-canvas)",
-                    borderColor: "var(--border-subtle)",
-                    borderRadius: "12px",
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="band"
-                  stroke="#047857"
-                  strokeWidth={2.5}
-                  dot={{ r: 4, fill: "#047857" }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+
+          {data.bandHistory.length === 0 ? (
+            <div className="mt-6 flex h-56 flex-col items-center justify-center rounded-xl border border-dashed border-border-subtle bg-canvas text-center p-6">
+              <p className="text-sm font-medium text-ink">
+                {locale === "vi"
+                  ? "Chưa có bài thi thử nào được chấm điểm"
+                  : "No graded mock attempts yet"}
+              </p>
+              <p className="mt-1 text-xs text-ink-muted">
+                {locale === "vi"
+                  ? "Hoàn thành bài Reading hoặc Listening đầu tiên để biểu đồ tự động cập nhật."
+                  : "Complete your first Reading or Listening test to start tracking your band."}
+              </p>
+            </div>
+          ) : (
+            <div className="mt-6 h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={data.bandHistory}>
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="var(--border-subtle)"
+                  />
+                  <XAxis
+                    dataKey="test"
+                    stroke="var(--text-subtle)"
+                    fontSize={12}
+                  />
+                  <YAxis
+                    domain={[0, 9]}
+                    stroke="var(--text-subtle)"
+                    fontSize={12}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "var(--bg-canvas)",
+                      borderColor: "var(--border-subtle)",
+                      borderRadius: "12px",
+                    }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="band"
+                    stroke="#047857"
+                    strokeWidth={2.5}
+                    dot={{ r: 4, fill: "#047857" }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
 
         <div className="lg:col-span-4 rounded-2xl border border-border-subtle bg-surface p-6 flex flex-col justify-between">
@@ -145,10 +203,22 @@ export function DashboardClient() {
             </h2>
             <div className="mt-4 space-y-2.5">
               {[
-                { label: "Reading — Academic Mock 01", href: "/exam/academic-mock-01/reading?mode=practice" },
-                { label: "Listening — Academic Mock 01", href: "/exam/academic-mock-01/listening?mode=practice" },
-                { label: "Writing — Task 1 & 2 AI Grade", href: "/exam/academic-mock-01/writing?mode=practice" },
-                { label: "Speaking — Lip-Sync Examiner Room", href: "/exam/academic-mock-01/speaking" },
+                {
+                  label: "Reading — Academic Mock 01",
+                  href: "/exam/academic-mock-01/reading?mode=practice",
+                },
+                {
+                  label: "Listening — Academic Mock 01",
+                  href: "/exam/academic-mock-01/listening?mode=practice",
+                },
+                {
+                  label: "Writing — Task 1 & 2 AI Grade",
+                  href: "/exam/academic-mock-01/writing?mode=practice",
+                },
+                {
+                  label: "Speaking — Lip-Sync Examiner Room",
+                  href: "/exam/academic-mock-01/speaking",
+                },
               ].map((item) => (
                 <Link
                   key={item.href}
