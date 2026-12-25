@@ -59,6 +59,7 @@ ALTER TABLE public.admin_audit_logs ENABLE ROW LEVEL SECURITY;
 -- ----------------------------------------------------------------------------
 -- PROFILES
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "profiles_select_own_or_admin" ON public.profiles;
 CREATE POLICY "profiles_select_own_or_admin"
   ON public.profiles FOR SELECT
   USING (
@@ -70,6 +71,7 @@ CREATE POLICY "profiles_select_own_or_admin"
     )
   );
 
+DROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;
 CREATE POLICY "profiles_update_own"
   ON public.profiles FOR UPDATE
   USING (id = (SELECT auth.uid()))
@@ -83,6 +85,7 @@ CREATE POLICY "profiles_update_own"
 -- ----------------------------------------------------------------------------
 -- ORGANIZATIONS & ORG_MEMBERS
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "organizations_select_member_or_admin" ON public.organizations;
 CREATE POLICY "organizations_select_member_or_admin"
   ON public.organizations FOR SELECT
   USING (
@@ -94,10 +97,12 @@ CREATE POLICY "organizations_select_member_or_admin"
     )
   );
 
+DROP POLICY IF EXISTS "organizations_update_owner_or_admin" ON public.organizations;
 CREATE POLICY "organizations_update_owner_or_admin"
   ON public.organizations FOR UPDATE
   USING (owner_id = (SELECT auth.uid()) OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "org_members_select_org_or_self" ON public.org_members;
 CREATE POLICY "org_members_select_org_or_self"
   ON public.org_members FOR SELECT
   USING (
@@ -106,6 +111,7 @@ CREATE POLICY "org_members_select_org_or_self"
     OR public.is_super_admin()
   );
 
+DROP POLICY IF EXISTS "org_members_manage_teacher_or_admin" ON public.org_members;
 CREATE POLICY "org_members_manage_teacher_or_admin"
   ON public.org_members FOR ALL
   USING (public.is_org_teacher(org_id) OR public.is_super_admin())
@@ -114,6 +120,7 @@ CREATE POLICY "org_members_manage_teacher_or_admin"
 -- ----------------------------------------------------------------------------
 -- PLANS (Public Read)
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "plans_public_read" ON public.plans;
 CREATE POLICY "plans_public_read"
   ON public.plans FOR SELECT
   USING (true);
@@ -121,6 +128,7 @@ CREATE POLICY "plans_public_read"
 -- ----------------------------------------------------------------------------
 -- SUBSCRIPTIONS, WALLETS, LEDGER, ORDERS
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "subscriptions_select_own_or_teacher_or_admin" ON public.subscriptions;
 CREATE POLICY "subscriptions_select_own_or_teacher_or_admin"
   ON public.subscriptions FOR SELECT
   USING (
@@ -129,18 +137,22 @@ CREATE POLICY "subscriptions_select_own_or_teacher_or_admin"
     OR public.is_super_admin()
   );
 
+DROP POLICY IF EXISTS "wallets_select_own_or_admin" ON public.wallets;
 CREATE POLICY "wallets_select_own_or_admin"
   ON public.wallets FOR SELECT
   USING (user_id = (SELECT auth.uid()) OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "wallet_ledger_select_own_or_admin" ON public.wallet_ledger;
 CREATE POLICY "wallet_ledger_select_own_or_admin"
   ON public.wallet_ledger FOR SELECT
   USING (user_id = (SELECT auth.uid()) OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "orders_select_own_or_admin" ON public.orders;
 CREATE POLICY "orders_select_own_or_admin"
   ON public.orders FOR SELECT
   USING (user_id = (SELECT auth.uid()) OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "orders_insert_own" ON public.orders;
 CREATE POLICY "orders_insert_own"
   ON public.orders FOR INSERT
   WITH CHECK (user_id = (SELECT auth.uid()) AND status = 'pending');
@@ -148,14 +160,17 @@ CREATE POLICY "orders_insert_own"
 -- ----------------------------------------------------------------------------
 -- SEPAY TRANSACTIONS, GITHUB SYNC LOGS & ADMIN AUDIT LOGS (Super Admin Only)
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "sepay_transactions_admin_only" ON public.sepay_transactions;
 CREATE POLICY "sepay_transactions_admin_only"
   ON public.sepay_transactions FOR SELECT
   USING (public.is_super_admin());
 
+DROP POLICY IF EXISTS "github_sync_logs_admin_only" ON public.github_sync_logs;
 CREATE POLICY "github_sync_logs_admin_only"
   ON public.github_sync_logs FOR SELECT
   USING (public.is_super_admin());
 
+DROP POLICY IF EXISTS "admin_audit_logs_admin_only" ON public.admin_audit_logs;
 CREATE POLICY "admin_audit_logs_admin_only"
   ON public.admin_audit_logs FOR SELECT
   USING (public.is_super_admin());
@@ -163,10 +178,12 @@ CREATE POLICY "admin_audit_logs_admin_only"
 -- ----------------------------------------------------------------------------
 -- EXAMS & SECTIONS (Published Read) + ANSWER KEYS (DENY ALL!)
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "exams_select_published_or_admin" ON public.exams;
 CREATE POLICY "exams_select_published_or_admin"
   ON public.exams FOR SELECT
   USING (is_published = true OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "exam_sections_select_published_or_admin" ON public.exam_sections;
 CREATE POLICY "exam_sections_select_published_or_admin"
   ON public.exam_sections FOR SELECT
   USING (
@@ -184,6 +201,7 @@ CREATE POLICY "exam_sections_select_published_or_admin"
 -- ----------------------------------------------------------------------------
 -- EXAM ATTEMPTS, VIOLATION LOGS, AI GRADING JOBS & ASSIGNMENTS
 -- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "exam_attempts_select_own_teacher_admin" ON public.exam_attempts;
 CREATE POLICY "exam_attempts_select_own_teacher_admin"
   ON public.exam_attempts FOR SELECT
   USING (
@@ -192,15 +210,18 @@ CREATE POLICY "exam_attempts_select_own_teacher_admin"
     OR public.is_super_admin()
   );
 
+DROP POLICY IF EXISTS "exam_attempts_insert_own" ON public.exam_attempts;
 CREATE POLICY "exam_attempts_insert_own"
   ON public.exam_attempts FOR INSERT
   WITH CHECK (user_id = (SELECT auth.uid()));
 
+DROP POLICY IF EXISTS "exam_attempts_update_own_in_progress" ON public.exam_attempts;
 CREATE POLICY "exam_attempts_update_own_in_progress"
   ON public.exam_attempts FOR UPDATE
   USING (user_id = (SELECT auth.uid()) AND status = 'in_progress')
   WITH CHECK (user_id = (SELECT auth.uid()));
 
+DROP POLICY IF EXISTS "exam_violation_logs_select_own_teacher_admin" ON public.exam_violation_logs;
 CREATE POLICY "exam_violation_logs_select_own_teacher_admin"
   ON public.exam_violation_logs FOR SELECT
   USING (
@@ -214,14 +235,17 @@ CREATE POLICY "exam_violation_logs_select_own_teacher_admin"
     )
   );
 
+DROP POLICY IF EXISTS "exam_violation_logs_insert_own" ON public.exam_violation_logs;
 CREATE POLICY "exam_violation_logs_insert_own"
   ON public.exam_violation_logs FOR INSERT
   WITH CHECK (user_id = (SELECT auth.uid()));
 
+DROP POLICY IF EXISTS "ai_grading_jobs_select_own_or_admin" ON public.ai_grading_jobs;
 CREATE POLICY "ai_grading_jobs_select_own_or_admin"
   ON public.ai_grading_jobs FOR SELECT
   USING (user_id = (SELECT auth.uid()) OR public.is_super_admin());
 
+DROP POLICY IF EXISTS "org_assignments_select_member_or_admin" ON public.org_assignments;
 CREATE POLICY "org_assignments_select_member_or_admin"
   ON public.org_assignments FOR SELECT
   USING (
@@ -233,7 +257,46 @@ CREATE POLICY "org_assignments_select_member_or_admin"
     )
   );
 
+DROP POLICY IF EXISTS "org_assignments_manage_teacher_or_admin" ON public.org_assignments;
 CREATE POLICY "org_assignments_manage_teacher_or_admin"
   ON public.org_assignments FOR ALL
   USING (public.is_org_teacher(org_id) OR public.is_super_admin())
   WITH CHECK (public.is_org_teacher(org_id) OR public.is_super_admin());
+
+
+-- ----------------------------------------------------------------------------
+-- EXPLICIT POSTGRESQL ROLE PRIVILEGES (Required for Supabase sb_publishable / sb_secret)
+-- ----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+-- Service Role (Server-Side APIs, Webhooks, AI Grading, GitHub Sync)
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+
+-- Public Read Tables (protected by RLS)
+GRANT SELECT ON public.plans, public.exams, public.exam_sections TO anon, authenticated;
+
+-- Authenticated User Tables (strictly filtered by RLS policies above)
+GRANT SELECT, INSERT, UPDATE ON
+  public.profiles,
+  public.organizations,
+  public.org_members,
+  public.subscriptions,
+  public.wallets,
+  public.wallet_ledger,
+  public.orders,
+  public.exam_attempts,
+  public.exam_violation_logs,
+  public.ai_grading_jobs,
+  public.org_assignments
+TO authenticated;
+
+GRANT SELECT ON
+  public.sepay_transactions,
+  public.github_sync_logs,
+  public.admin_audit_logs
+TO authenticated;
+
+-- DOUBLE-LOCK: Explicitly revoke ALL privileges on answer keys from anon & authenticated
+REVOKE ALL ON public.exam_answer_keys FROM anon, authenticated;
