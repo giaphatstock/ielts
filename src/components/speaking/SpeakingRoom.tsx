@@ -395,13 +395,26 @@ export function SpeakingRoom({ slug, title, speaking }: SpeakingRoomProps) {
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data: Record<string, unknown> = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        setErrorMsg(
+          locale === "vi"
+            ? `Máy chủ chấm Speaking phản hồi chậm (${res.status}). Vui lòng bấm Chấm điểm lại.`
+            : `Speaking grading server timed out (${res.status}). Please retry.`
+        );
+        return;
+      }
       if (!res.ok) {
-        setErrorMsg(data.error ?? "Speaking AI grading failed");
+        setErrorMsg(
+          (data.error as string | undefined) ?? "Speaking AI grading failed"
+        );
         return;
       }
 
-      setReport(data as SpeakingReportResponse);
+      setReport(data as unknown as SpeakingReportResponse);
       setStage("report");
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Grading error");

@@ -72,14 +72,13 @@ async function callGemini<T>(
   if (keys.length === 0) return null;
 
   const models = [
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemma-4",
+    "gemini-3.8-flash",
+    "gemma-4-31b-it",
   ];
 
   for (const model of models) {
-    for (let attempt = 0; attempt < Math.min(keys.length, 3); attempt++) {
+    for (let attempt = 0; attempt < Math.min(keys.length, 2); attempt++) {
       const apiKey = getNextKey(keys, true);
       if (!apiKey) break;
 
@@ -101,6 +100,7 @@ async function callGemini<T>(
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(18000),
           body: JSON.stringify({
             contents: [{ role: "user", parts }],
             generationConfig: {
@@ -263,7 +263,7 @@ async function callGroq<T>(
 
 /**
  * Resilient Multi-Provider Free LLM Router:
- * Tries Gemini Free Tier -> OpenRouter (:free) -> Groq Llama 3.3 70B.
+ * Tries Gemini 3.5 Flash Lite / 3.8 Flash -> Groq (openai/gpt-oss-120b, ~600ms) -> OpenRouter (:free).
  */
 export async function generateStructuredJson<T>(
   opts: LlmCallOptions<T>
@@ -271,13 +271,13 @@ export async function generateStructuredJson<T>(
   const geminiRes = await callGemini(opts);
   if (geminiRes) return geminiRes;
 
-  const openRouterRes = await callOpenRouter(opts);
-  if (openRouterRes) return openRouterRes;
-
   const groqRes = await callGroq(opts);
   if (groqRes) return groqRes;
 
+  const openRouterRes = await callOpenRouter(opts);
+  if (openRouterRes) return openRouterRes;
+
   throw new Error(
-    "No free LLM provider succeeded. Configure GEMINI_API_KEYS, OPENROUTER_API_KEY, or GROQ_API_KEYS in .env.local."
+    "No free LLM provider succeeded. Configure GEMINI_API_KEYS, GROQ_API_KEYS, or OPENROUTER_API_KEY in .env.local."
   );
 }

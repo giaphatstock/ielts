@@ -185,9 +185,22 @@ export function ExamWorkspace({
               task2_essay: draft.writingTask2,
             }),
           });
-          const data = await res.json();
+          const rawText = await res.text();
+          let data: Record<string, unknown> = {};
+          try {
+            data = JSON.parse(rawText);
+          } catch {
+            setWritingError(
+              locale === "vi"
+                ? `Máy chủ chấm AI phản hồi chậm (${res.status}). Vui lòng bấm Chấm AI lại lần nữa.`
+                : `AI grading server timed out (${res.status}). Please retry.`
+            );
+            return;
+          }
           if (!res.ok) {
-            setWritingError(data.error ?? "AI Writing grading failed");
+            setWritingError(
+              (data.error as string | undefined) ?? "AI Writing grading failed"
+            );
           } else {
             setWritingAiResult(data);
           }

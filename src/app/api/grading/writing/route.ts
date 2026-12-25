@@ -130,12 +130,16 @@ ${task2_essay || "(Not submitted)"}
     });
 
     const data = llmResult.data;
-    // Enforce official IELTS Writing weighted formula if both tasks exist
-    if (data.task1 && data.task2) {
+    // Enforce official IELTS Writing weighted formula only when BOTH tasks are submitted
+    if (t1Words >= 20 && t2Words >= 20 && data.task1 && data.task2) {
       data.overall_writing_band = calculateWritingBand(
         data.task1.task_band,
         data.task2.task_band
       );
+    } else if (t2Words >= 20 && data.task2) {
+      data.overall_writing_band = data.task2.task_band;
+    } else if (t1Words >= 20 && data.task1) {
+      data.overall_writing_band = data.task1.task_band;
     }
 
     // Log AI job to Supabase if valid UUID attempt
