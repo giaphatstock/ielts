@@ -127,6 +127,8 @@ export function AdminPortalClient({ data }: { data: AdminPortalData }) {
   const [submittingAdjust, setSubmittingAdjust] = useState(false);
   const [syncingGitHub, setSyncingGitHub] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [aiTopic, setAiTopic] = useState("");
+  const [generatingAiExam, setGeneratingAiExam] = useState(false);
   const [retryingJobId, setRetryingJobId] = useState<string | null>(null);
   const [inspectPayload, setInspectPayload] = useState<Record<string, unknown> | null>(null);
 
@@ -190,6 +192,34 @@ export function AdminPortalClient({ data }: { data: AdminPortalData }) {
       }
     } finally {
       setSubmittingAdjust(false);
+    }
+  };
+
+  const handleGenerateAiExam = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!aiTopic.trim()) return;
+    setGeneratingAiExam(true);
+    setSyncMessage(null);
+    try {
+      const res = await fetch("/api/admin/exams/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: aiTopic.trim(),
+          category: "forecast_2026",
+          difficulty: "medium",
+        }),
+      });
+      const resJson = await res.json();
+      if (res.ok) {
+        setSyncMessage(`Đã tạo thành công bộ đề mới: ${resJson.title} (${resJson.slug})`);
+        setAiTopic("");
+        router.refresh();
+      } else {
+        setSyncMessage(resJson.error ?? "Không thể tạo đề bằng AI.");
+      }
+    } finally {
+      setGeneratingAiExam(false);
     }
   };
 
@@ -621,6 +651,29 @@ export function AdminPortalClient({ data }: { data: AdminPortalData }) {
               Force Full Sync from GitHub
             </button>
           </div>
+
+          <form
+            onSubmit={handleGenerateAiExam}
+            className="flex flex-col gap-3 rounded-2xl border border-brand/30 bg-brand-soft/30 p-5 sm:flex-row sm:items-center"
+          >
+            <input
+              type="text"
+              required
+              minLength={3}
+              value={aiTopic}
+              onChange={(e) => setAiTopic(e.target.value)}
+              placeholder="Nhập chủ đề để AI tự tạo bộ đề IELTS mới (VD: Space Tourism & Renewable Aviation)..."
+              className="h-10 flex-1 rounded-xl border border-border-subtle bg-canvas px-3.5 text-xs text-ink focus:border-brand focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={generatingAiExam}
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-xs font-semibold text-on-brand hover:bg-brand-hover disabled:opacity-60 cursor-pointer"
+            >
+              {generatingAiExam && <Loader2 className="h-4 w-4 animate-spin" />}
+              {generatingAiExam ? "Đang tạo đề..." : "Tạo đề mới bằng AI (Free)"}
+            </button>
+          </form>
 
           <div className="space-y-3">
             {data.syncedExams.map((exam) => (

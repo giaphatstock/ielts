@@ -208,7 +208,7 @@ async function callGroq<T>(
   const keys = parseKeyList(process.env.GROQ_API_KEYS);
   if (keys.length === 0) return null;
 
-  const model = "llama-3.3-70b-versatile";
+  const model = "openai/gpt-oss-120b";
   for (let attempt = 0; attempt < Math.min(keys.length, 3); attempt++) {
     const apiKey = getNextKey(keys, false);
     if (!apiKey) break;
