@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "fluid": true,
+  "regions": ["sin1"],
+  "functions": {
+    "src/app/api/grading/**/*.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/webhooks/**/*.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/admin/github/**/*.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/speaking/**/*.ts": {
+      "maxDuration": 60
+    }
+  }
+}

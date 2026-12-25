@@ -1,0 +1,48 @@
+{
+  "duration_seconds": 840,
+  "part1": {
+    "topic": "Public Transport & Daily Commuting",
+    "questions": [
+      "How do you usually travel to work or university each day?",
+      "Is public transport convenient in the area where you live?",
+      "Do you prefer travelling alone or with friends during long journeys?",
+      "Have your commuting habits changed over the past few years?"
+    ]
+  },
+  "part2": {
+    "title": "An Environmental Initiative That Impressed You",
+    "cue_card_prompt": "Describe an environmental project or green initiative in your city or country that impressed you.",
+    "bullet_points": [
+      "what the initiative is",
+      "who started or supports it",
+      "how it benefits local residents or nature",
+      "and explain why you found it particularly inspiring."
+    ],
+    "closing_line": "You will have one minute to prepare and can make notes if you wish.",
+    "prep_seconds": 60,
+    "speak_seconds": 120
+  },
+  "part3": {
+    "topic": "Sustainability Policy & Consumer Responsibility",
+    "questions": [
+      "Should environmental protection be primarily the responsibility of governments or individual consumers?",
+      "Why do some people hesitate to adopt eco-friendly products even when they care about climate change?",
+      "How can cities encourage more residents to switch from private motorbikes or cars to public transit?"
+    ]
+  },
+  "grading_context": {
+    "examiner_follow_up_probes": [
+      "What obstacles might prevent that policy from succeeding?",
+      "How does that compare with ten or twenty years ago?"
+    ],
+    "target_vocabulary": [
+      "circular economy",
+      "urban congestion",
+      "grassroots initiative",
+      "behavioral nudge",
+      "carbon footprint"
+    ],
+    "rubric_anchors": "Assess fluency under abstract Part 3 discussion, lexical precision on environmental topics, complex clause control, and clear rhythmic stress.",
+    "sample_band_8_5_outline": "Part 2: Discuss a city-wide canal revitalization or urban tree-planting campaign; detail community involvement, measurable cooling/cleanliness gains, and personal motivation."
+  }
+}

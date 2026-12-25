@@ -1,0 +1,49 @@
+{
+  "duration_seconds": 840,
+  "part1": {
+    "topic": "Study Habits & Quiet Spaces",
+    "questions": [
+      "Do you prefer studying in the morning or late at night? Why?",
+      "Where is your favorite quiet place to concentrate when you have an important deadline?",
+      "Has the way you take notes changed since you started using digital devices?",
+      "What usually distracts you the most when you are trying to read?"
+    ]
+  },
+  "part2": {
+    "title": "A Skill You Learned That Helped Your Career or Studies",
+    "cue_card_prompt": "Describe a practical skill you learned that significantly helped your studies or work.",
+    "bullet_points": [
+      "what the skill is",
+      "how and when you learned it",
+      "what challenges you faced while practicing it",
+      "and explain why this skill has been so valuable to you."
+    ],
+    "closing_line": "You will have one minute to prepare and can make notes if you wish.",
+    "prep_seconds": 60,
+    "speak_seconds": 120
+  },
+  "part3": {
+    "topic": "Lifelong Learning & Workplace Automation",
+    "questions": [
+      "Why do some adults find it harder to acquire new technical skills compared with teenagers?",
+      "Should universities focus more on practical job skills or theoretical foundations?",
+      "How might artificial intelligence change the types of skills employers value over the next decade?"
+    ]
+  },
+  "grading_context": {
+    "examiner_follow_up_probes": [
+      "Could you give a specific example of when that made a difference?",
+      "Do you think that is true for most people in your country as well?",
+      "How might that situation evolve in the future?"
+    ],
+    "target_vocabulary": [
+      "cognitive endurance",
+      "self-directed learning",
+      "steep learning curve",
+      "transferable competence",
+      "incremental mastery"
+    ],
+    "rubric_anchors": "Evaluate Fluency & Coherence (natural discourse markers, minimal hesitation), Lexical Resource (idiomatic precision without forced clichés), Grammatical Range & Accuracy (conditionals, passive voice, relative clauses), and Pronunciation (word stress, sentence intonation, clarity).",
+    "sample_band_8_5_outline": "Part 2: Discuss learning structured data visualization or academic touch-typing; narrate initial frustration, deliberate daily practice, and concrete impact on exam speed and clarity."
+  }
+}

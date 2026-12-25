@@ -1,0 +1,227 @@
+{
+  "duration_seconds": 3600,
+  "passages": [
+    {
+      "part_number": 1,
+      "title": "The Architecture of Urban Microclimates",
+      "subtitle": "How vegetation corridors and reflective materials reshape city temperatures",
+      "duration_seconds": 1200,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Modern metropolitan centres absorb substantially more solar radiation than the rural landscapes that surround them. Dark asphalt roadways, dense concrete facades, and waste heat from air-conditioning units combine to produce the Urban Heat Island (UHI) effect, raising nocturnal temperatures by as much as 4.5 degrees Celsius in tightly built districts."
+        },
+        {
+          "label": "B",
+          "text": "For decades, municipal engineers focused primarily on mechanical cooling to offset rising heat loads. However, recent field trials in Singapore, Melbourne, and Ho Chi Minh City demonstrate that passive urban design—particularly permeable green corridors and high-albedo roof coatings—can reduce peak nighttime temperatures by up to 3.4 degrees Celsius while cutting electricity demand by nearly 18 percent."
+        },
+        {
+          "label": "C",
+          "text": "Researchers led by Dr. Elena Vance discovered that tree canopy continuity matters far more than isolated park size. A network of shaded boulevards linking smaller pocket parks channels cool river breezes deeper into commercial zones, whereas a single large lawn surrounded by glass towers creates a stagnant thermal barrier."
+        },
+        {
+          "label": "D",
+          "text": "Material scientists are simultaneously testing bio-receptive concrete panels seeded with moss spores. Unlike conventional vertical gardens that require expensive drip irrigation and steel trellises, moss-coated facades draw moisture directly from humid urban air and trap airborne particulate matter without adding significant structural weight."
+        }
+      ],
+      "question_groups": [
+        {
+          "id": "r1-tfng",
+          "type": "tfng",
+          "instruction": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE, or NOT GIVEN.",
+          "range": [1, 4],
+          "questions": [
+            {
+              "number": 1,
+              "prompt": "Dark road surfaces and heat released by cooling systems contribute to higher nighttime temperatures in cities."
+            },
+            {
+              "number": 2,
+              "prompt": "Field trials in three major cities showed that passive design lowered nighttime heat by more than three degrees."
+            },
+            {
+              "number": 3,
+              "prompt": "Dr. Elena Vance found that one large central park cools commercial districts more effectively than connected shaded streets."
+            },
+            {
+              "number": 4,
+              "prompt": "Bio-receptive moss panels are currently mandatory for all new skyscrapers in Singapore."
+            }
+          ]
+        },
+        {
+          "id": "r1-headings",
+          "type": "matching_headings",
+          "instruction": "Choose the correct heading for Paragraphs A–D from the list of headings below. Drag each heading onto the matching paragraph slot.",
+          "range": [5, 8],
+          "word_bank": [
+            { "id": "i", "label": "i. Why connected shade outperforms isolated green spaces" },
+            { "id": "ii", "label": "ii. Low-maintenance biological surfaces for building walls" },
+            { "id": "iii", "label": "iii. Core physical drivers of excess metropolitan warmth" },
+            { "id": "iv", "label": "iv. Measured energy and cooling gains from passive strategies" },
+            { "id": "v", "label": "v. Historical resistance from commercial property developers" }
+          ],
+          "questions": [
+            { "number": 5, "prompt": "Paragraph A", "paragraph_label": "A" },
+            { "number": 6, "prompt": "Paragraph B", "paragraph_label": "B" },
+            { "number": 7, "prompt": "Paragraph C", "paragraph_label": "C" },
+            { "number": 8, "prompt": "Paragraph D", "paragraph_label": "D" }
+          ]
+        },
+        {
+          "id": "r1-summary-drag",
+          "type": "summary_completion_drag",
+          "instruction": "Complete the summary below by dragging the correct word or phrase from the box into each gap (Questions 9–11).",
+          "range": [9, 11],
+          "word_bank": [
+            { "id": "A", "label": "airborne dust" },
+            { "id": "B", "label": "drip irrigation" },
+            { "id": "C", "label": "river breezes" },
+            { "id": "D", "label": "solar panels" },
+            { "id": "E", "label": "electricity demand" }
+          ],
+          "template_text": "Passive cooling measures such as reflective roofs can lower {{9}} by almost a fifth. Meanwhile, continuous tree-lined streets guide cool {{10}} into busy business districts. Newer moss-seeded concrete walls absorb urban humidity and remove {{11}} without heavy irrigation hardware.",
+          "questions": [
+            { "number": 9, "prompt": "Gap 9" },
+            { "number": 10, "prompt": "Gap 10" },
+            { "number": 11, "prompt": "Gap 11" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        {
+          "question_number": 1,
+          "accepted": ["TRUE"],
+          "explanation": "Paragraph A explicitly states that dark asphalt roadways and waste heat from air-conditioning units combine to raise nocturnal temperatures.",
+          "explanation_vi": "Đoạn A nêu rõ mặt đường nhựa tối màu và nhiệt thải từ điều hòa làm tăng nhiệt độ ban đêm.",
+          "evidence_quote": "Dark asphalt roadways, dense concrete facades, and waste heat from air-conditioning units combine to produce the Urban Heat Island (UHI) effect"
+        },
+        {
+          "question_number": 2,
+          "accepted": ["TRUE"],
+          "explanation": "Paragraph B states temperatures dropped by up to 3.4 degrees Celsius, which is more than three degrees.",
+          "explanation_vi": "Đoạn B chỉ ra nhiệt độ ban đêm giảm tới 3.4°C (hơn 3 độ).",
+          "evidence_quote": "reduce peak nighttime temperatures by up to 3.4 degrees Celsius"
+        },
+        {
+          "question_number": 3,
+          "accepted": ["FALSE"],
+          "explanation": "Paragraph C states the opposite: connected shaded boulevards outperform a single large lawn.",
+          "explanation_vi": "Đoạn C nói ngược lại: mạng lưới đại lộ rợp bóng cây hiệu quả hơn một bãi cỏ lớn đơn lẻ.",
+          "evidence_quote": "tree canopy continuity matters far more than isolated park size"
+        },
+        {
+          "question_number": 4,
+          "accepted": ["NOT GIVEN"],
+          "explanation": "The passage mentions trials in Singapore and moss panels, but never says moss panels are legally mandatory for skyscrapers.",
+          "explanation_vi": "Bài đọc không hề đề cập quy định bắt buộc dùng tấm rêu cho nhà chọc trời ở Singapore."
+        },
+        { "question_number": 5, "accepted": ["iii"], "explanation": "Paragraph A explains the physical causes of Urban Heat Island." },
+        { "question_number": 6, "accepted": ["iv"], "explanation": "Paragraph B reports measured temperature (-3.4°C) and energy (-18%) reductions." },
+        { "question_number": 7, "accepted": ["i"], "explanation": "Paragraph C compares connected shade corridors with isolated parks." },
+        { "question_number": 8, "accepted": ["ii"], "explanation": "Paragraph D describes low-maintenance bio-receptive moss concrete walls." },
+        { "question_number": 9, "accepted": ["E", "electricity demand"], "explanation": "Paragraph B: cutting electricity demand by nearly 18 percent." },
+        { "question_number": 10, "accepted": ["C", "river breezes"], "explanation": "Paragraph C: channels cool river breezes deeper into commercial zones." },
+        { "question_number": 11, "accepted": ["A", "airborne dust"], "explanation": "Paragraph D: trap airborne particulate matter (synonym of airborne dust)." }
+      ]
+    },
+    {
+      "part_number": 2,
+      "title": "Cognitive Load in Digital Reading",
+      "subtitle": "Why screen typography and interface calm influence comprehension depth",
+      "duration_seconds": 1200,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Early educational studies in the 2000s repeatedly reported a 'screen inferiority effect', noting that university students retained slightly less detail when reading long expository texts on glowing LCD monitors compared with printed paper. Many commentators assumed that digital media was inherently unsuitable for deep comprehension."
+        },
+        {
+          "label": "B",
+          "text": "A 2024 meta-analysis by Professor Kenji Sato challenges this deterministic view. When researchers controlled for hyperlink distractions, blue-light glare, and abrupt scrolling jumps, the comprehension gap between paper and high-resolution matte displays vanished almost completely. What hindered readers was not pixels themselves, but cluttered user interfaces."
+        },
+        {
+          "label": "C",
+          "text": "Eye-tracking experiments further reveal that warm ivory backgrounds paired with high-contrast charcoal serif fonts reduce saccadic fatigue during 60-minute reading sessions. Furthermore, giving learners digital annotation tools—such as persistent text highlighting and margin notes—restores the spatial memory cues traditionally associated with turning physical pages."
+        }
+      ],
+      "question_groups": [
+        {
+          "id": "r2-mcq",
+          "type": "mcq_single",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "range": [12, 13],
+          "questions": [
+            {
+              "number": 12,
+              "prompt": "What was the main conclusion of Professor Kenji Sato's 2024 meta-analysis?",
+              "options": [
+                "A. Printed paper will always produce superior reading comprehension.",
+                "B. Poor interface design, rather than screens themselves, caused lower digital scores.",
+                "C. University students prefer reading short articles with frequent hyperlinks.",
+                "D. High-resolution screens increase eye strain during long tests."
+              ]
+            },
+            {
+              "number": 13,
+              "prompt": "According to Paragraph C, digital highlighting tools help readers by",
+              "options": [
+                "A. automatically summarizing complex academic paragraphs.",
+                "B. speeding up scrolling across long documents.",
+                "C. recreating spatial memory anchors similar to physical books.",
+                "D. replacing the need for serif typography."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2-ynng",
+          "type": "ynng",
+          "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 2? Choose YES, NO, or NOT GIVEN.",
+          "range": [14, 16],
+          "questions": [
+            {
+              "number": 14,
+              "prompt": "Early commentators were mistaken in believing digital screens could never support deep reading."
+            },
+            {
+              "number": 15,
+              "prompt": "Warm ivory backgrounds worsen eye fatigue during hour-long reading sessions."
+            },
+            {
+              "number": 16,
+              "prompt": "Most publishers have already switched to warm ivory backgrounds for e-textbooks."
+            }
+          ]
+        },
+        {
+          "id": "r2-table",
+          "type": "table_completion",
+          "instruction": "Complete the table below. Write NO MORE THAN TWO WORDS for each answer.",
+          "range": [17, 19],
+          "word_limit": 2,
+          "table_headers": ["Research Focus", "Key Finding"],
+          "table_rows": [
+            ["2000s LCD studies", "Students showed lower recall on screens, termed the {{17}} effect."],
+            ["2024 Meta-analysis", "Removing glare and {{18}} eliminated the paper advantage."],
+            ["Eye-tracking trials", "Warm ivory canvases with serif fonts lower {{19}} fatigue."]
+          ],
+          "questions": [
+            { "number": 17, "prompt": "Table gap 17" },
+            { "number": 18, "prompt": "Table gap 18" },
+            { "number": 19, "prompt": "Table gap 19" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 12, "accepted": ["B"], "explanation": "Paragraph B concludes cluttered interfaces, not pixels, hindered comprehension." },
+        { "question_number": 13, "accepted": ["C"], "explanation": "Paragraph C notes highlighting restores spatial memory cues associated with physical pages." },
+        { "question_number": 14, "accepted": ["YES"], "explanation": "Paragraph B challenges the deterministic assumption of early commentators." },
+        { "question_number": 15, "accepted": ["NO"], "explanation": "Paragraph C says warm ivory backgrounds REDUCE saccadic fatigue." },
+        { "question_number": 16, "accepted": ["NOT GIVEN"], "explanation": "Publisher adoption rates are not mentioned." },
+        { "question_number": 17, "accepted": ["screen inferiority"], "max_words": 2, "explanation": "Paragraph A: 'screen inferiority effect'." },
+        { "question_number": 18, "accepted": ["hyperlink distractions", "hyperlinks"], "max_words": 2, "explanation": "Paragraph B: controlled for hyperlink distractions, blue-light glare..." },
+        { "question_number": 19, "accepted": ["saccadic"], "max_words": 2, "explanation": "Paragraph C: reduce saccadic fatigue." }
+      ]
+    }
+  ]
+}

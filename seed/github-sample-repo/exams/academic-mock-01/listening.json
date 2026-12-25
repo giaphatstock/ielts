@@ -1,0 +1,163 @@
+{
+  "duration_seconds": 1800,
+  "review_seconds": 120,
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Community Botanical Workshop Registration",
+      "context": "A telephone conversation between a local resident and a botanical garden coordinator.",
+      "duration_seconds": 420,
+      "audio_url": "https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg",
+      "transcript": "Coordinator: Good morning, Emerald Botanical Centre. Caller: Hi, I'd like to register for the Saturday urban composting workshop. My surname is Holloway, H-O-L-L-O-W-A-Y. Coordinator: Great, the fee is 45 dollars including a starter bin, and it begins at 9:30 AM at the North Pavilion.",
+      "question_groups": [
+        {
+          "id": "l1-fill",
+          "type": "fill_blank",
+          "instruction": "Complete the registration notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "range": [1, 4],
+          "word_limit": 2,
+          "questions": [
+            { "number": 1, "prompt": "Participant surname: {{1}}" },
+            { "number": 2, "prompt": "Workshop topic: Urban {{2}}" },
+            { "number": 3, "prompt": "Registration fee (includes starter bin): $ {{3}}" },
+            { "number": 4, "prompt": "Meeting location: {{4}} Pavilion" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 1, "accepted": ["Holloway"], "max_words": 1, "explanation": "Spelled H-O-L-L-O-W-A-Y in the recording." },
+        { "question_number": 2, "accepted": ["composting"], "max_words": 1, "explanation": "Saturday urban composting workshop." },
+        { "question_number": 3, "accepted": ["45", "forty-five"], "max_words": 1, "explanation": "The fee is 45 dollars." },
+        { "question_number": 4, "accepted": ["North"], "max_words": 1, "explanation": "Begins at the North Pavilion." }
+      ]
+    },
+    {
+      "part_number": 2,
+      "title": "Orientation Map of Riverside Innovation Campus",
+      "context": "A campus guide explaining the layout of a newly renovated university park.",
+      "duration_seconds": 450,
+      "audio_url": "https://actions.google.com/sounds/v1/ambiences/daytime_forrest_bonfire.ogg",
+      "transcript": "Welcome to Riverside Campus. Straight ahead from the Main Gate is the Central Courtyard. To your immediate left along the riverbank is the Media Lab. Across the courtyard on the northeast corner sits the Quiet Study Dome.",
+      "question_groups": [
+        {
+          "id": "l2-map",
+          "type": "diagram_map_labelling",
+          "instruction": "Label the campus map below. Choose the correct letter A–E for Questions 5–7.",
+          "range": [5, 7],
+          "word_bank": [
+            { "id": "A", "label": "Media Lab" },
+            { "id": "B", "label": "Quiet Study Dome" },
+            { "id": "C", "label": "Central Courtyard" },
+            { "id": "D", "label": "Bicycle Hub" },
+            { "id": "E", "label": "Cafe Terrace" }
+          ],
+          "diagram_svg": "<svg viewBox='0 0 500 280' xmlns='http://www.w3.org/2000/svg'><rect x='10' y='10' width='480' height='260' rx='12' fill='none' stroke='currentColor' stroke-width='1.5' stroke-opacity='0.3'/><path d='M 10 60 Q 130 40 250 55 T 490 50' fill='none' stroke='#10b981' stroke-width='14' stroke-opacity='0.22'/><text x='30' y='42' font-size='11' fill='currentColor' opacity='0.65'>RIVERBANK WALK</text><rect x='190' y='235' width='120' height='28' rx='6' fill='currentColor' fill-opacity='0.08'/><text x='250' y='253' text-anchor='middle' font-size='11' fill='currentColor'>MAIN GATE</text><rect x='45' y='105' width='115' height='75' rx='8' fill='currentColor' fill-opacity='0.06' stroke='currentColor' stroke-opacity='0.25'/><rect x='195' y='120' width='110' height='70' rx='8' fill='currentColor' fill-opacity='0.06' stroke='currentColor' stroke-opacity='0.25'/><rect x='345' y='85' width='115' height='75' rx='8' fill='currentColor' fill-opacity='0.06' stroke='currentColor' stroke-opacity='0.25'/></svg>",
+          "hotspots": [
+            { "question_number": 5, "label": "Zone 5 (West Riverbank)", "x_percent": 20, "y_percent": 50 },
+            { "question_number": 6, "label": "Zone 6 (Center)", "x_percent": 50, "y_percent": 55 },
+            { "question_number": 7, "label": "Zone 7 (Northeast)", "x_percent": 80, "y_percent": 44 }
+          ],
+          "questions": [
+            { "number": 5, "prompt": "Zone 5 (West Riverbank)" },
+            { "number": 6, "prompt": "Zone 6 (Center)" },
+            { "number": 7, "prompt": "Zone 7 (Northeast)" }
+          ]
+        },
+        {
+          "id": "l2-mcq-multi",
+          "type": "mcq_multi",
+          "instruction": "Choose TWO letters, A–E. Which TWO facilities are open 24 hours during exam week?",
+          "range": [8, 9],
+          "questions": [
+            {
+              "number": 8,
+              "prompt": "Select TWO facilities (Questions 8 & 9):",
+              "max_select": 2,
+              "options": [
+                "A. Quiet Study Dome",
+                "B. Botanical Cafe",
+                "C. Media Lab",
+                "D. Campus Printing Kiosk",
+                "E. Sports Pavilion"
+              ]
+            }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 5, "accepted": ["A", "Media Lab"], "explanation": "Immediate left along the riverbank is the Media Lab." },
+        { "question_number": 6, "accepted": ["C", "Central Courtyard"], "explanation": "Straight ahead from the Main Gate is the Central Courtyard." },
+        { "question_number": 7, "accepted": ["B", "Quiet Study Dome"], "explanation": "Northeast corner sits the Quiet Study Dome." },
+        { "question_number": 8, "accepted": ["A", "D"], "explanation": "Quiet Study Dome and Campus Printing Kiosk stay open 24 hours." },
+        { "question_number": 9, "accepted": ["A", "D"], "explanation": "Quiet Study Dome and Campus Printing Kiosk stay open 24 hours." }
+      ]
+    },
+    {
+      "part_number": 3,
+      "title": "Marine Microplastics Field Research",
+      "context": "Two postgraduate students discussing sampling methods with their supervisor.",
+      "duration_seconds": 480,
+      "audio_url": "https://actions.google.com/sounds/v1/ambiences/morning_farm.ogg",
+      "transcript": "Supervisor: Let's compare your three estuary sites. Site Alpha showed the highest synthetic fibre concentration near textile outfalls. Site Beta had mostly tyre wear particles from highway runoff.",
+      "question_groups": [
+        {
+          "id": "l3-features",
+          "type": "matching_features",
+          "instruction": "Which dominant pollutant was identified at each estuary site? Choose the correct letter, A–D.",
+          "range": [10, 11],
+          "word_bank": [
+            { "id": "A", "label": "Synthetic textile fibres" },
+            { "id": "B", "label": "Tyre wear particles" },
+            { "id": "C", "label": "Fishing net fragments" },
+            { "id": "D", "label": "Packaging foam beads" }
+          ],
+          "questions": [
+            { "number": 10, "prompt": "Site Alpha" },
+            { "number": 11, "prompt": "Site Beta" }
+          ]
+        },
+        {
+          "id": "l3-short",
+          "type": "short_answer",
+          "instruction": "Answer the question below. Write NO MORE THAN TWO WORDS.",
+          "range": [12, 12],
+          "word_limit": 2,
+          "questions": [
+            { "number": 12, "prompt": "What source caused the pollutant found at Site Beta?" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 10, "accepted": ["A"], "explanation": "Site Alpha had the highest synthetic fibre concentration." },
+        { "question_number": 11, "accepted": ["B"], "explanation": "Site Beta had mostly tyre wear particles." },
+        { "question_number": 12, "accepted": ["highway runoff", "highways"], "max_words": 2, "explanation": "Caused by highway runoff." }
+      ]
+    },
+    {
+      "part_number": 4,
+      "title": "History of Architectural Acoustics",
+      "context": "A university lecture on sound engineering in ancient and modern concert halls.",
+      "duration_seconds": 450,
+      "audio_url": "https://actions.google.com/sounds/v1/ambiences/warm_evening_outdoors.ogg",
+      "transcript": "Ancient amphitheatres such as Epidaurus used stepped limestone seating to filter out low-frequency background murmur while amplifying actors' voices.",
+      "question_groups": [
+        {
+          "id": "l4-summary-typed",
+          "type": "summary_completion_typed",
+          "instruction": "Complete the lecture summary below. Write ONE WORD ONLY for each answer.",
+          "range": [13, 14],
+          "word_limit": 1,
+          "template_text": "At the ancient theatre of Epidaurus, stepped rows made of {{13}} acted as an acoustic trap, suppressing low-frequency {{14}} so performers could be heard clearly from the back row.",
+          "questions": [
+            { "number": 13, "prompt": "Gap 13" },
+            { "number": 14, "prompt": "Gap 14" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 13, "accepted": ["limestone"], "max_words": 1, "explanation": "Stepped limestone seating." },
+        { "question_number": 14, "accepted": ["murmur", "noise"], "max_words": 1, "explanation": "Filter out low-frequency background murmur." }
+      ]
+    }
+  ]
+}

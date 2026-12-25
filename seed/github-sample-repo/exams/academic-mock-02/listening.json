@@ -1,0 +1,33 @@
+{
+  "duration_seconds": 1800,
+  "review_seconds": 120,
+  "parts": [
+    {
+      "part_number": 1,
+      "title": "Electric Cargo Bike Delivery Pilot",
+      "context": "A municipal logistics planner briefing small business owners on a zero-emission delivery scheme.",
+      "duration_seconds": 450,
+      "audio_url": "https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg",
+      "transcript": "Planner: Our downtown cargo bike hub launches on the 14th of October. Each bike carries up to 180 kilograms and covers a 6-kilometre radius from the Central Depot.",
+      "question_groups": [
+        {
+          "id": "m2-l1-fill",
+          "type": "fill_blank",
+          "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "range": [1, 3],
+          "word_limit": 2,
+          "questions": [
+            { "number": 1, "prompt": "Launch month: {{1}}" },
+            { "number": 2, "prompt": "Maximum payload per bike: {{2}} kg" },
+            { "number": 3, "prompt": "Delivery radius from Central Depot: {{3}} km" }
+          ]
+        }
+      ],
+      "answer_keys": [
+        { "question_number": 1, "accepted": ["October", "Oct"], "max_words": 1, "explanation": "Launches on the 14th of October." },
+        { "question_number": 2, "accepted": ["180"], "max_words": 1, "explanation": "Carries up to 180 kilograms." },
+        { "question_number": 3, "accepted": ["6", "six"], "max_words": 1, "explanation": "Covers a 6-kilometre radius." }
+      ]
+    }
+  ]
+}

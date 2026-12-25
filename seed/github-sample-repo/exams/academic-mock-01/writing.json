@@ -1,0 +1,41 @@
+{
+  "duration_seconds": 3600,
+  "tasks": [
+    {
+      "part_number": 1,
+      "title": "Academic Writing Task 1 — Renewable Electricity Share (2015–2025)",
+      "min_words": 150,
+      "recommended_minutes": 20,
+      "prompt": "The table below shows the percentage of total electricity generated from renewable sources (Solar, Wind, and Hydro) in four Asian economies between 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nData Table:\n- Vietnam: 2015 (35%), 2020 (42%), 2025 (51%) — driven by rapid solar expansion\n- Japan: 2015 (15%), 2020 (21%), 2025 (29%) — steady growth in solar & offshore wind\n- South Korea: 2015 (4%), 2020 (7%), 2025 (14%) — lowest overall share but fastest relative doubling from 2020\n- India: 2015 (16%), 2020 (23%), 2025 (34%) — strong acceleration after 2020",
+      "visual_caption": "Share of Renewable Electricity Generation (%) — 2015, 2020, 2025",
+      "grading_context": {
+        "task_type": "Academic Task 1 — Dynamic Table Comparison",
+        "key_data_or_arguments": [
+          "All four economies recorded consistent upward trajectories from 2015 to 2025.",
+          "Vietnam maintained the highest renewable share throughout the decade, rising from 35% to 51%.",
+          "South Korea started from the lowest base (4%) and remained lowest in 2025 (14%), though it more than tripled its share.",
+          "India overtook Japan between 2015 and 2025, climbing from 16% to 34% compared with Japan's 15% to 29%."
+        ],
+        "rubric_anchors": "Band 7+ requires a clear overview capturing both the universal upward trend and Vietnam's lead vs South Korea's low base, plus accurate data grouping rather than mechanical year-by-year listing.",
+        "sample_band_8_5": "The table compares the proportion of electricity produced from renewable sources across Vietnam, Japan, South Korea, and India over a ten-year period from 2015 to 2025. Overall, all four economies expanded their reliance on clean power consistently, with Vietnam retaining a decisive lead throughout and South Korea recording the smallest share despite the sharpest proportional increase. In 2015, Vietnam already generated over a third of its electricity from renewables (35%), more than double the figures for India (16%) and Japan (15%), while South Korea trailed far behind at just 4%. By 2020, each country had added between three and seven percentage points, lifting Vietnam to 42% and India slightly ahead of Japan at 23% versus 21%. Growth accelerated further during the final five years. Vietnam crossed the majority threshold to reach 51% in 2025, while India widened its lead over Japan, climbing to 34% compared with Japan's 29%. Meanwhile, South Korea doubled its 2020 proportion to finish at 14%."
+      }
+    },
+    {
+      "part_number": 2,
+      "title": "Academic Writing Task 2 — AI Tutors vs. Human Teachers",
+      "min_words": 250,
+      "recommended_minutes": 40,
+      "prompt": "Some educators believe that artificial intelligence tutoring systems will soon replace most traditional classroom instruction, whereas others argue that human teachers remain irreplaceable for developing critical thinking and social maturity.\n\nDiscuss both views and give your own opinion.",
+      "grading_context": {
+        "task_type": "Academic Task 2 — Discussion + Opinion",
+        "key_data_or_arguments": [
+          "View 1 (AI Tutors): 24/7 personalized feedback, adaptive pacing, low cost at scale, immediate error diagnostics.",
+          "View 2 (Human Teachers): Emotional mentorship, Socratic debate, ethical judgment, collaborative classroom culture.",
+          "Balanced Opinion: AI should augment repetitive drills and diagnostics while human educators lead mentorship and higher-order reasoning."
+        ],
+        "rubric_anchors": "Must address BOTH views with balanced development and state a clear, consistent personal position throughout (Task Response). Avoid memorized templates; reward precise academic lexis and complex subordination.",
+        "sample_band_8_5": "The rapid integration of artificial intelligence into education has sparked debate over whether algorithmic tutors will render conventional classroom teaching obsolete. While AI platforms undeniably excel at personalized practice and instant feedback, I firmly believe that human educators remain indispensable for nurturing ethical reasoning and interpersonal maturity.\n\nProponents of AI-driven instruction highlight its unmatched scalability and diagnostic precision. Unlike an overworked teacher managing thirty students, an intelligent tutoring system can analyze an individual learner's mistakes in milliseconds, adapt reading difficulty dynamically, and remain available around the clock. For standardized subjects such as mathematics or language mechanics, these tools democratize high-quality coaching for students in underserved regions.\n\nNevertheless, education encompasses far more than knowledge transmission. Human teachers model empathy, guide nuanced classroom debates, and notice subtle emotional barriers—such as anxiety or family stress—that algorithms cannot reliably interpret. Through spontaneous dialogue and collaborative projects, students learn to negotiate disagreement and build civic responsibility, capacities that depend on authentic human relationships.\n\nIn conclusion, although AI tutors are poised to automate routine drills and administrative grading, they cannot substitute for the mentorship of skilled teachers. The most effective educational future lies in a hybrid model where technology handles repetitive diagnostics, freeing human educators to focus on critical inquiry and character development."
+      }
+    }
+  ]
+}

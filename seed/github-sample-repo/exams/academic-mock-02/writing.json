@@ -1,0 +1,41 @@
+{
+  "duration_seconds": 3600,
+  "tasks": [
+    {
+      "part_number": 1,
+      "title": "Academic Writing Task 1 — Urban Commuting Modes (2010 vs. 2025)",
+      "min_words": 150,
+      "recommended_minutes": 20,
+      "prompt": "The charts below compare the percentage of commuters using four modes of transport in a European capital city in 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nData:\n- Private Car: 2010 (48%) -> 2025 (26%)\n- Public Metro & Rail: 2010 (30%) -> 2025 (41%)\n- Cycling & E-Bikes: 2010 (12%) -> 2025 (25%)\n- Walking: 2010 (10%) -> 2025 (8%)",
+      "visual_caption": "Modal Share of Urban Commuters (2010 vs. 2025)",
+      "grading_context": {
+        "task_type": "Academic Task 1 — Before/After Distribution Comparison",
+        "key_data_or_arguments": [
+          "Private car usage fell sharply from 48% to 26%, losing its top spot.",
+          "Public Metro & Rail became the dominant mode in 2025 at 41% (up from 30%).",
+          "Cycling & E-Bikes more than doubled from 12% to 25%, nearly matching private cars.",
+          "Walking declined slightly from 10% to 8%."
+        ],
+        "rubric_anchors": "Band 7+ requires a crisp overview contrasting the collapse of private car dominance with the surge in metro and cycling.",
+        "sample_band_8_5": "The data illustrates shifts in commuter transport preferences in a European capital between 2010 and 2025. Overall, reliance on private cars declined dramatically, whereas public rail and cycling expanded substantially, making metro and rail the leading commuting option by 2025. In 2010, nearly half of all commuters (48%) drove private vehicles, followed by public metro and rail at 30%. Cycling and walking accounted for much smaller shares at 12% and 10%, respectively. Fifteen years later, the modal balance had transformed. Car journeys dropped by 22 percentage points to 26%, while metro and rail rose to 41%. Most notably, cycling and e-bike commuting more than doubled to 25%, nearly equalling car usage, whereas walking dipped marginally to 8%."
+      }
+    },
+    {
+      "part_number": 2,
+      "title": "Academic Writing Task 2 — Right to Repair & Electronic Waste",
+      "min_words": 250,
+      "recommended_minutes": 40,
+      "prompt": "Governments should legally require electronics manufacturers to design smartphones and laptops that can be easily repaired for at least ten years, even if this makes devices slightly thicker or more expensive.\n\nTo what extent do you agree or disagree?",
+      "grading_context": {
+        "task_type": "Academic Task 2 — Opinion (Agree/Disagree)",
+        "key_data_or_arguments": [
+          "Environmental urgency: e-waste contains toxic heavy metals and rare earth elements.",
+          "Consumer economics: higher upfront cost is offset by longer device lifespan and cheaper battery/screen swaps.",
+          "Counter-argument: strict durability mandates may slow ultra-thin industrial design or raise entry prices for low-income buyers."
+        ],
+        "rubric_anchors": "Requires a clear thesis stating exact extent of agreement, well-developed paragraphs with concrete reasoning, and concession/refutation for Band 8+.",
+        "sample_band_8_5": "Rapidly shortening replacement cycles for consumer electronics have turned discarded smartphones and laptops into one of the fastest-growing waste streams worldwide. I strongly agree that governments should mandate repairable, long-lasting hardware designs, even at the expense of marginal increases in thickness or retail price.\n\nThe primary justification for right-to-repair legislation is ecological necessity. Modern devices rely on energy-intensive mining of lithium, cobalt, and rare earth minerals, yet sealed glue-bound enclosures often force consumers to discard an otherwise functional laptop simply because a battery degrades after three years. Requiring modular components and ten-year spare-part availability would drastically curb toxic landfill leachate and lower lifecycle carbon emissions.\n\nCritics contend that thicker chassis and standardized fasteners could stifle aesthetic innovation and raise upfront prices for budget-conscious households. While these concerns warrant transitional subsidies or tiered compliance timelines, a slightly higher purchase price is financially advantageous over a decade when consumers avoid buying three consecutive replacements. Moreover, engineering constraints frequently spur smarter modular innovation rather than stagnation.\n\nIn summary, the modest trade-offs in sleekness and initial cost are vastly outweighed by environmental preservation and long-term household savings. Binding repairability standards represent a pragmatic step toward a genuinely circular electronics economy."
+      }
+    }
+  ]
+}
