@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   Copy,
   Check,
@@ -13,7 +14,7 @@ import {
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { cn } from "@/lib/utils";
 
-interface StudentRow {
+export interface ClassroomStudentRow {
   id: string;
   name: string;
   email: string;
@@ -25,45 +26,19 @@ interface StudentRow {
   violations: number;
 }
 
-const DEMO_ROSTER: StudentRow[] = [
-  {
-    id: "st-1",
-    name: "Phạm Gia Huy",
-    email: "giahuy.pham@student.vn",
-    writingRemaining: 6,
-    writingTotal: 8,
-    speakingRemaining: 3,
-    speakingTotal: 4,
-    latestBand: 7.5,
-    violations: 0,
-  },
-  {
-    id: "st-2",
-    name: "Đỗ Ngọc Hà",
-    email: "ngocha.do@student.vn",
-    writingRemaining: 5,
-    writingTotal: 8,
-    speakingRemaining: 2,
-    speakingTotal: 4,
-    latestBand: 6.5,
-    violations: 1,
-  },
-  {
-    id: "st-3",
-    name: "Vũ Hoàng Nam",
-    email: "hoangnam.vu@student.vn",
-    writingRemaining: 7,
-    writingTotal: 8,
-    speakingRemaining: 4,
-    speakingTotal: 4,
-    latestBand: 6.0,
-    violations: 3,
-  },
-];
+export interface ClassroomWorkspaceData {
+  orgName: string;
+  inviteCode: string;
+  seatLimit: number;
+  seatsUsed: number;
+  roster: ClassroomStudentRow[];
+}
 
 export function ClassroomClient({
+  classroom,
   availableExams,
 }: {
+  classroom: ClassroomWorkspaceData | null;
   availableExams: { slug: string; title: string }[];
 }) {
   const { locale } = useLanguage();
@@ -73,14 +48,36 @@ export function ClassroomClient({
   );
   const [assignedMsg, setAssignedMsg] = useState<string | null>(null);
 
-  const inviteCode = "CLS-9A4F2B1C";
+  if (!classroom) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+          <Building2 className="h-7 w-7" />
+        </div>
+        <h1 className="mt-5 font-display text-2xl font-bold text-ink">
+          {locale === "vi"
+            ? "Bạn chưa có Không gian Lớp học B2B (Classroom)"
+            : "No B2B Classroom Workspace Found"}
+        </h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          {locale === "vi"
+            ? "Khi bạn đăng ký gói Classroom (tối thiểu 20 học sinh), hệ thống sẽ tự động khởi tạo Tổ chức, Mã mời học viên và Dashboard giáo viên tại đây."
+            : "Purchase the Classroom plan (min 20 students) to automatically provision your Organization, Invite Links, and Teacher Dashboard."}
+        </p>
+        <Link
+          href="/#pricing"
+          className="mt-7 inline-flex h-11 items-center justify-center rounded-xl bg-brand px-6 text-sm font-semibold text-on-brand hover:bg-brand-hover"
+        >
+          {locale === "vi" ? "Xem gói Classroom B2B" : "View Classroom Plan"}
+        </Link>
+      </div>
+    );
+  }
+
   const inviteLink =
     typeof window !== "undefined"
-      ? `${window.location.origin}/signup?invite=${inviteCode}`
-      : `https://greenielts.vn/signup?invite=${inviteCode}`;
-
-  const seatsUsed = 22;
-  const seatLimit = 25;
+      ? `${window.location.origin}/signup?invite=${classroom.inviteCode}`
+      : `https://greenielts.vercel.app/signup?invite=${classroom.inviteCode}`;
 
   const copyInvite = () => {
     navigator.clipboard.writeText(inviteLink).catch(() => {});
@@ -97,7 +94,7 @@ export function ClassroomClient({
       "Latest Band",
       "Proctoring Violations",
     ];
-    const rows = DEMO_ROSTER.map((s) => [
+    const rows = classroom.roster.map((s) => [
       s.name,
       s.email,
       `${s.writingRemaining}/${s.writingTotal}`,
@@ -120,7 +117,6 @@ export function ClassroomClient({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      {/* Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 md:flex-row md:items-end">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 font-mono text-[11px] font-semibold text-brand">
@@ -128,13 +124,8 @@ export function ClassroomClient({
             B2B CLASSROOM WORKSPACE
           </span>
           <h1 className="mt-2 font-display text-3xl font-bold text-ink">
-            IELTS Fighter Hanoi — Class 7.5A
+            {classroom.orgName}
           </h1>
-          <p className="mt-1 text-sm text-ink-muted">
-            {locale === "vi"
-              ? "Quản lý ghế học viên, giao đề thi thử chuẩn 3-Strike và xuất báo cáo điểm lớp học."
-              : "Manage student seats, assign 3-Strike proctored mock tests, and export class reports."}
-          </p>
         </div>
 
         <button
@@ -149,7 +140,6 @@ export function ClassroomClient({
         </button>
       </div>
 
-      {/* Seat Allocation + Invite Link + Assign Mock Test */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-border-subtle bg-surface p-6">
           <div className="flex items-center justify-between">
@@ -159,18 +149,17 @@ export function ClassroomClient({
             <Users className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold text-ink">
-            {seatsUsed} / {seatLimit}{" "}
+            {classroom.seatsUsed} / {classroom.seatLimit}{" "}
             <span className="text-xs font-normal text-ink-subtle">seats</span>
           </p>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-canvas">
             <div
               className="h-full rounded-full bg-brand"
-              style={{ width: `${Math.round((seatsUsed / seatLimit) * 100)}%` }}
+              style={{
+                width: `${Math.min(100, Math.round((classroom.seatsUsed / Math.max(1, classroom.seatLimit)) * 100))}%`,
+              }}
             />
           </div>
-          <p className="mt-2 text-[11px] text-ink-subtle">
-            Mỗi học sinh: Đủ 4 kỹ năng + 8 Full Writing + 4 Full Speaking / tháng
-          </p>
         </div>
 
         <div className="rounded-2xl border border-border-subtle bg-surface p-6">
@@ -180,7 +169,7 @@ export function ClassroomClient({
               : "Student Invite Code & Link"}
           </p>
           <p className="mt-2 font-mono text-lg font-bold text-brand">
-            {inviteCode}
+            {classroom.inviteCode}
           </p>
           <button
             type="button"
@@ -224,8 +213,8 @@ export function ClassroomClient({
             onClick={() =>
               setAssignedMsg(
                 locale === "vi"
-                  ? `Đã giao đề "${selectedExam}" cho toàn bộ ${seatsUsed} học viên!`
-                  : `Assigned "${selectedExam}" to all ${seatsUsed} students!`
+                  ? `Đã giao đề "${selectedExam}" cho lớp!`
+                  : `Assigned "${selectedExam}" to class!`
               )
             }
             className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-brand px-3 text-xs font-semibold text-on-brand hover:bg-brand-hover cursor-pointer"
@@ -241,7 +230,6 @@ export function ClassroomClient({
         </div>
       </div>
 
-      {/* Student Roster Table */}
       <div className="overflow-x-auto rounded-2xl border border-border-subtle bg-surface">
         <table className="w-full text-left text-xs">
           <thead className="border-b border-border-subtle bg-canvas text-ink-subtle">
@@ -254,7 +242,7 @@ export function ClassroomClient({
             </tr>
           </thead>
           <tbody className="divide-y divide-border-subtle">
-            {DEMO_ROSTER.map((s) => (
+            {classroom.roster.map((s) => (
               <tr key={s.id} className="hover:bg-canvas/50">
                 <td className="px-5 py-3.5">
                   <p className="font-semibold text-ink">{s.name}</p>
@@ -267,7 +255,7 @@ export function ClassroomClient({
                   {s.speakingRemaining} / {s.speakingTotal}
                 </td>
                 <td className="px-5 py-3.5 font-mono font-bold text-brand">
-                  {s.latestBand.toFixed(1)}
+                  {s.latestBand > 0 ? s.latestBand.toFixed(1) : "—"}
                 </td>
                 <td className="px-5 py-3.5">
                   <span
