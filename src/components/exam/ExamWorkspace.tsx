@@ -699,6 +699,16 @@ export function ExamWorkspace({
               <h2 className="mt-2 font-display text-xl font-bold text-ink">
                 {activeWritingTask.title}
               </h2>
+              {activeWritingTask.visual_url && (
+                <div className="mt-4 overflow-hidden rounded-xl border border-border-subtle bg-white p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeWritingTask.visual_url}
+                    alt={activeWritingTask.title}
+                    className="max-h-80 w-full object-contain"
+                  />
+                </div>
+              )}
               <div
                 className="mt-4 whitespace-pre-line font-serif leading-relaxed text-ink-muted"
                 style={{ fontSize: `${fontSize}px` }}
